@@ -1,0 +1,92 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "putcode",
+  "version": "1.0.0",
+  "description": "Your code snippet library. Save the HTML, CSS and JS you build with any agent, each with a live preview, then find, fork and reuse it from any app that speaks MCP, on your own or with your team.",
+  "author": {
+    "name": "Putcode",
+    "email": "support@putcode.dev",
+    "url": "https://putcode.dev"
+  },
+  "homepage": "https://putcode.dev",
+  "repository": "https://github.com/putcodedotdev/agent-plugin",
+  "license": "MIT",
+  "keywords": ["putcode", "snippets", "code-snippets", "css", "html", "javascript", "ui-components", "snippet-library", "teams"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Putcode",
+        "shortDescription": "Your code snippet library",
+        "longDescription": "Putcode keeps the HTML, CSS and JS you build with AI in one library, each snippet with a live preview. Save a button, card or layout from this chat, find it again in your next one, fork public snippets and adapt them, group snippets into collections, and share a library with your team. Snippets are private drafts until you choose to publish them, as unlisted (link only) or public.",
+        "developerName": "Putcode",
+        "category": "Developer Tools",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://putcode.dev",
+        "privacyPolicyURL": "https://putcode.dev/privacy",
+        "termsOfServiceURL": "https://putcode.dev/terms",
+        "supportURL": "https://putcode.dev/contact",
+        "defaultPrompt": [
+          "Show me the snippets in my Putcode library",
+          "Save this button to Putcode",
+          "Find a pricing table on Putcode I can start from"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the snippets in the signed-in account. The reviewer account already holds a snippet called Primary button.",
+              "prompt": "Show me the snippets in my Putcode library.",
+              "tools_triggered": "get_my_playgrounds",
+              "expected_behavior": "Lists the account's snippets with titles and links, including Primary button."
+            },
+            {
+              "description": "Load a saved snippet and use its code in the chat.",
+              "prompt": "Get my Primary button snippet from Putcode and make it red.",
+              "tools_triggered": "get_playground",
+              "expected_behavior": "Loads Primary button, shows its HTML and CSS, and returns a version with a red background, without saving unless asked."
+            },
+            {
+              "description": "Save new code from the chat as a private draft.",
+              "prompt": "Save this to Putcode as Ghost button: <button class=\"ghost\">Learn more</button> with CSS .ghost { background: none; border: 1px solid currentColor; padding: 8px 16px; border-radius: 8px; }",
+              "tools_triggered": "create_playground",
+              "expected_behavior": "Creates a private draft titled Ghost button with that HTML and CSS and gives its link. Nothing is published."
+            },
+            {
+              "description": "Search public snippets before writing something new.",
+              "prompt": "Is there a loading spinner on Putcode I could start from?",
+              "tools_triggered": "search_playgrounds",
+              "expected_behavior": "Searches public snippets for a spinner or loader and lists matches with titles and links."
+            },
+            {
+              "description": "Add a snippet to an existing collection. The reviewer account has a collection called UI kit.",
+              "prompt": "Add my Primary button snippet to my UI kit collection on Putcode.",
+              "tools_triggered": "add_to_collection",
+              "expected_behavior": "Finds the UI kit collection, adds Primary button to it, and confirms."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A general knowledge question. Nothing to save or load, so the plugin should not trigger.",
+              "prompt": "What is the capital of Australia?"
+            },
+            {
+              "description": "A one-off coding question with no mention of saving or a snippet library. The plugin should not trigger.",
+              "prompt": "What's the difference between flexbox and grid in CSS?"
+            },
+            {
+              "description": "Asking to buy a UI kit. Putcode is a personal library, not a store, so the plugin should not trigger.",
+              "prompt": "Where can I buy a premium UI kit for my startup?"
+            }
+          ]
+        },
+        "demo_recording_url": "REPLACE_WITH_DEMO_VIDEO_URL"
+      },
+      "publication": {
+        "release_notes": "First release: save, find, fork and reuse the snippets in your Putcode library from ChatGPT."
+      }
+    }
+  }
+}

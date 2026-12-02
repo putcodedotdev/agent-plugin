@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "putcode": {
+      "type": "http",
+      "url": "https://putcode.dev/mcp"
+    }
+  }
+}

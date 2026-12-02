@@ -1,0 +1,28 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: JSON parses
+        run: jq empty plugin.json mcp.json .claude-plugin/plugin.json .mcp.json server.json
+      - name: Versions match
+        run: |
+          portable=$(jq -r .version plugin.json)
+          claude=$(jq -r .version .claude-plugin/plugin.json)
+          skill=$(sed -n 's/^  version: //p' skills/putcode/SKILL.md)
+          echo "portable=$portable claude=$claude skill=$skill"
+          [ "$portable" = "$skill" ] && [ "$claude" = "$skill" ]
+      - name: Skill under 300 lines
+        run: '[ "$(wc -l < skills/putcode/SKILL.md)" -le 300 ]'
+      - name: Registry description at most 100 characters
+        run: '[ "$(jq -r .description server.json | wc -m)" -le 101 ]'
+      - name: No forbidden files
+        run: |
+          ! find . -name .DS_Store -o -type l -not -path './.git/*' | grep .
+          [ ! -f .gitmodules ]

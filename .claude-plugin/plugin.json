@@ -1,0 +1,19 @@
+{
+  "name": "putcode",
+  "displayName": "Putcode",
+  "version": "1.0.0",
+  "description": "Your code snippet library. Save the HTML, CSS and JS you build with any agent, each with a live preview, then find, fork and reuse it from any app that speaks MCP, on your own or with your team.",
+  "author": {
+    "name": "Putcode",
+    "email": "support@putcode.dev",
+    "url": "https://putcode.dev"
+  },
+  "homepage": "https://putcode.dev",
+  "repository": "https://github.com/putcodedotdev/agent-plugin",
+  "license": "MIT",
+  "keywords": ["putcode", "snippets", "code-snippets", "css", "html", "ui-components", "snippet-library", "teams"],
+  "privacyPolicyUrl": "https://putcode.dev/privacy",
+  "documentationUrl": "https://putcode.dev/docs/mcp",
+  "supportUrl": "https://putcode.dev/contact",
+  "termsOfServiceUrl": "https://putcode.dev/terms"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.putcode/putcode",
+  "title": "Putcode",
+  "description": "Your code snippet library. Save, find, fork and reuse HTML, CSS and JS snippets from any agent.",
+  "repository": {
+    "url": "https://github.com/putcodedotdev/agent-plugin",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://putcode.dev",
+  "icons": [
+    {
+      "src": "https://putcode.dev/android-chrome-512x512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://putcode.dev/mcp"
+    }
+  ]
+}

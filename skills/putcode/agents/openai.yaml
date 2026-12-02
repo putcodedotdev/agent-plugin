@@ -1,0 +1,11 @@
+interface:
+  display_name: "Putcode"
+  short_description: "Your code snippet library"
+  default_prompt: "Use $putcode to save this as a snippet, or to find and reuse one of my snippets."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "putcode"
+      description: "Putcode connector"
+      transport: "streamable_http"
+      url: "https://putcode.dev/mcp"
