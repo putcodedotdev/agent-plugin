@@ -2,7 +2,7 @@
 name: putcode
 description: When the user wants to save HTML, CSS or JS from this conversation as a reusable snippet, or to find, open, reuse, fork, edit, publish or organize the snippets in their Putcode library or their team's. Also when they mention Putcode, "my snippets", a snippet or component library, saving a button, card or layout for later, or starting from an existing UI snippet.
 metadata:
-  version: 1.0.1
+  version: 1.0.2
 ---
 
 # Putcode
@@ -59,7 +59,7 @@ Putcode is a library, not a marketplace or store. Nothing is bought or sold.
 Snippets run in an isolated sandbox. Keep code self-contained:
 
 - No network requests (no fetch, XHR or WebSockets).
-- npm packages only from esm.sh with a pinned version, for example `import gsap from "https://esm.sh/gsap@3.12.5"`.
+- Libraries only from esm.sh (for example `import gsap from "https://esm.sh/gsap@3.12.5"`), cdnjs.cloudflare.com, cdn.jsdelivr.net/npm/ or ajax.googleapis.com, with a pinned version. Pro and Team snippets can also use unpkg.com, ga.jspm.io, cdn.jsdelivr.net/gh/, raw.githack.com, cdn.statically.io and assets.codepen.io.
 - Google Fonts stylesheets and https images work.
 - Web Workers, WebAssembly, WebGPU and eval are off, and previews that keep the browser busy are paused. Keep animations light.
 
