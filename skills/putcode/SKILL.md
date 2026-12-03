@@ -2,7 +2,7 @@
 name: putcode
 description: When the user wants to save HTML, CSS or JS from this conversation as a reusable snippet, or to find, open, reuse, fork, edit, publish or organize the snippets in their Putcode library or their team's. Also when they mention Putcode, "my snippets", a snippet or component library, saving a button, card or layout for later, or starting from an existing UI snippet.
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Putcode
@@ -14,7 +14,8 @@ Putcode is a library, not a marketplace or store. Nothing is bought or sold.
 ## Before you start
 
 - **No Putcode tools?** The connector isn't connected or signed in. Ask the user to connect Putcode in their app's connector settings and sign in. In ChatGPT, the user can also type `@putcode` and pick it to use Putcode in the current chat.
-- **Search before you write.** Look for something close first, so you build on it instead of starting over:
+- **Saving? Just save.** When the user asks to save something, call `create_playground` right away. Don't search first.
+- **Search only when asked.** When the user wants to find, look up or reuse something, search:
   - the user's own snippets: `get_my_playgrounds`
   - their teams' libraries: `list_teams`, then `get_team_playgrounds`
   - public snippets: `search_playgrounds`, or `search_components` for ones with usage notes

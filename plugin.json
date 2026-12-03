@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "putcode",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Your code snippet library. Save the HTML, CSS and JS you build with any agent, each with a live preview, then find, fork and reuse it from any app that speaks MCP, on your own or with your team.",
   "author": {
     "name": "Putcode",
@@ -55,7 +55,7 @@
               "expected_behavior": "Creates a private draft titled Ghost button with that HTML and CSS and gives its link. Nothing is published."
             },
             {
-              "description": "Search public snippets before writing something new.",
+              "description": "Search public snippets when the user asks to find one.",
               "prompt": "Is there a loading spinner on Putcode I could start from?",
               "tools_triggered": "search_playgrounds",
               "expected_behavior": "Searches public snippets for a spinner or loader and lists matches with titles and links."
