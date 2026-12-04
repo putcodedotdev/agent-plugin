@@ -1,8 +1,8 @@
 ---
 name: putcode
-description: When the user wants to save HTML, CSS or JS from this conversation as a reusable snippet, or to find, open, reuse, fork, edit, publish or organize the snippets in their Putcode library or their team's. Also when they mention Putcode, "my snippets", a snippet or component library, saving a button, card or layout for later, or starting from an existing UI snippet.
+description: When the user wants to save HTML, CSS or JS from this conversation as a reusable snippet, or to find, open, reuse, fork, edit, publish or organize the snippets in their Putcode library or their team's. Also when they mention Putcode, "my snippets", a snippet or component library, saving a button, card or layout for later, starting from an existing UI snippet, or showing a snippet on their own domain.
 metadata:
-  version: 1.0.3
+  version: 1.1.0
 ---
 
 # Putcode
@@ -27,6 +27,7 @@ Putcode is a library, not a marketplace or store. Nothing is bought or sold.
 2. Use the code as the starting point the user asked for. Adapt names, colors and sizes to their project; keep what makes it work.
 3. If it has usage notes (`get_component`), follow them: they say which classes or custom properties to change and what it depends on.
 4. To keep a changed copy of someone else's public snippet, `fork_playground` it into the user's library. Forks keep a link back to the original.
+5. If a snippet comes back with `code_locked` and no source, its owner chose not to share the code. Link to it and describe it, but don't try to rebuild or copy it.
 
 ## Save a snippet
 
@@ -53,6 +54,18 @@ Putcode is a library, not a marketplace or store. Nothing is bought or sold.
 
 - **Collections** group snippets without moving them: `list_collections`, `create_collection`, `add_to_collection`, `remove_from_collection`, `get_collection`. One snippet can be in several collections.
 - **Favorites:** `save_favorite` and `get_my_favorites`.
+
+## Custom domains
+
+Pro and Team users can show a snippet on a domain they already own, like `game.example.com`. Putcode never buys or registers domains.
+
+1. `get_my_profile` says whether the plan includes custom domains and how many are left. On Free, point the user to https://putcode.dev/pricing.
+2. Confirm the hostname and the snippet with the user, then `add_custom_domain`.
+3. Ask which DNS provider or registrar manages the domain, then `check_custom_domain` with that provider to get plain steps for the one record they need. Walk them through it.
+4. After they've saved the record, `check_custom_domain` again. It usually goes live within a few minutes.
+5. `point_custom_domain` shows a different snippet on the same domain, with no DNS change. `remove_custom_domain` only with the user's clear yes.
+
+Subdomains work with any DNS provider. A root domain like `example.com` only works if the provider supports ALIAS, ANAME or CNAME flattening.
 
 ## Preview rules
 
