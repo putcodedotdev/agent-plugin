@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "putcode",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Your code snippet library. Save the HTML, CSS and JS you build with any agent, each with a live preview, then find, fork and reuse it from any app that speaks MCP, on your own or with your team.",
   "author": {
     "name": "Putcode",
@@ -85,7 +85,7 @@
         "demo_recording_url": "REPLACE_WITH_DEMO_VIDEO_URL"
       },
       "publication": {
-        "release_notes": "Show a snippet on a domain you already own (Pro and Team), with step-by-step DNS help for your provider. Snippets whose owner locked the code are linked, not copied."
+        "release_notes": "Upload images, fonts, media and data files for your snippets (Pro and Team) and use them in previews."
       }
     }
   }

@@ -2,7 +2,7 @@
 name: putcode
 description: When the user wants to save HTML, CSS or JS from this conversation as a reusable snippet, or to find, open, reuse, fork, edit, publish or organize the snippets in their Putcode library or their team's. Also when they mention Putcode, "my snippets", a snippet or component library, saving a button, card or layout for later, starting from an existing UI snippet, or showing a snippet on their own domain.
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Putcode
@@ -55,6 +55,16 @@ Putcode is a library, not a marketplace or store. Nothing is bought or sold.
 - **Collections** group snippets without moving them: `list_collections`, `create_collection`, `add_to_collection`, `remove_from_collection`, `get_collection`. One snippet can be in several collections.
 - **Favorites:** `save_favorite` and `get_my_favorites`.
 
+## Files
+
+Pro and Team users can upload images, fonts, audio, video and data files (up to 10 MB each) for their snippets.
+
+1. `upload_file` returns the file's address on `https://assets.putcode.dev/…`. Pass `team` to put it in a team's shared files.
+2. Use that address in the snippet: an `img` or `video` src, a CSS `url()`, `@font-face`, or `fetch`.
+3. `list_files` shows what's already uploaded and how much storage is used. Reuse a file instead of uploading it again.
+
+Uploaded files are public to anyone with the address. Never upload anything private. On Free, point the user to https://putcode.dev/pricing.
+
 ## Custom domains
 
 Pro and Team users can show a snippet on a domain they already own, like `game.example.com`. Putcode never buys or registers domains.
@@ -71,7 +81,7 @@ Subdomains work with any DNS provider. A root domain like `example.com` only wor
 
 Snippets run in an isolated sandbox. Keep code self-contained:
 
-- No API calls: fetch and XHR only reach the library hosts listed next (for files such as 3D models or JSON). Other sites and WebSockets are blocked.
+- No API calls: fetch and XHR only reach the library hosts listed next and assets.putcode.dev, where uploaded files live (for files such as 3D models or JSON). Other sites and WebSockets are blocked.
 - Libraries only from esm.sh (for example `import gsap from "https://esm.sh/gsap@3.12.5"`), cdnjs.cloudflare.com, cdn.jsdelivr.net/npm/ or ajax.googleapis.com, with a pinned version. Pro and Team snippets can also use unpkg.com, ga.jspm.io, cdn.jsdelivr.net/gh/, raw.githack.com, cdn.statically.io and assets.codepen.io.
 - Google Fonts stylesheets and https images work.
 - Web Workers, WebAssembly, WebGPU and eval are off, and previews that keep the browser busy are paused. Keep animations light.
