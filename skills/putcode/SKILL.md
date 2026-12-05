@@ -78,6 +78,7 @@ Pass `css_lang` (`scss`, `sass` for the indented syntax, or `less`) to `create_p
 - Keep the styles in one file. `@import` or `@use` of other files and Less `@plugin` aren't supported. Built-in Sass modules like `@use "sass:math"` work.
 - If the styles don't compile, the response includes `css_error` with the line. Fix it and call `update_playground` again.
 - When you load a snippet, `get_playground` returns its `css_lang`. Keep it when you edit or reuse the code.
+- Markup can be Markdown: set `html_lang` to `markdown` when the user asks for Markdown or the snippet is mostly prose. GitHub-flavoured Markdown becomes HTML in the preview, raw HTML mixes in (blank lines around HTML blocks), and css styles both. Guide: https://putcode.dev/docs/markdown
 
 ## Files
 
