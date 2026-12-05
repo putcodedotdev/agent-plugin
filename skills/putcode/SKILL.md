@@ -2,7 +2,7 @@
 name: putcode
 description: When the user wants to save HTML, CSS or JS from this conversation as a reusable snippet, or to find, open, reuse, fork, edit, publish or organize the snippets in their Putcode library or their team's. Also when they mention Putcode, "my snippets", a snippet or component library, saving a button, card or layout for later, starting from an existing UI snippet, or showing a snippet on their own domain.
 metadata:
-  version: 1.3.1
+  version: 1.4.0
 ---
 
 # Putcode
@@ -65,6 +65,16 @@ The script can be JavaScript (the default), JSX, TypeScript or TSX. Pass `js_lan
 - Mount into an element in the HTML, like `<div id="root"></div>`, with `import { createRoot } from "https://esm.sh/react-dom@19.3.1/client?deps=react@19.3.1"`. Keep `react` and `react-dom` on the same version, so only one React loads.
 - There's no package.json or build step. Other npm packages load from esm.sh the same way.
 - When you load a snippet, `get_playground` returns its `js_lang`. Keep it when you edit or reuse the code.
+
+## SCSS, Sass and Less
+
+Write plain CSS by default. Use a preprocessor only when the user asks for one, or when the styles they want saved already use one.
+
+Pass `css_lang` (`scss`, `sass` for the indented syntax, or `less`) to `create_playground` or `update_playground`. Putcode compiles the styles to CSS when the snippet is saved, and previews use the compiled CSS.
+
+- Keep the styles in one file. `@import` or `@use` of other files and Less `@plugin` aren't supported. Built-in Sass modules like `@use "sass:math"` work.
+- If the styles don't compile, the response includes `css_error` with the line. Fix it and call `update_playground` again.
+- When you load a snippet, `get_playground` returns its `css_lang`. Keep it when you edit or reuse the code.
 
 ## Files
 
