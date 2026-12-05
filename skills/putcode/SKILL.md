@@ -81,7 +81,7 @@ Pass `css_lang` (`scss`, `sass` for the indented syntax, or `less`) to `create_p
 
 ## Files
 
-Pro and Team users can upload images, fonts, audio, video and data files (up to 10 MB each) for their snippets.
+Pro and Team users can upload images, fonts, audio, video, data files, scripts (.js) and stylesheets (.css), up to 10 MB each, for their snippets. Uploaded scripts and stylesheets load with `<script src>` and `<link rel="stylesheet">`.
 
 1. `upload_file` returns the file's address on `https://assets.putcode.dev/…`. Pass `team` to put it in a team's shared files.
 2. Use that address in the snippet: an `img` or `video` src, a CSS `url()`, `@font-face`, or `fetch`.
