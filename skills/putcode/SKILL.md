@@ -108,7 +108,7 @@ Snippets run in an isolated sandbox. Keep code self-contained:
 - No API calls: fetch and XHR only reach the library hosts listed next and assets.putcode.dev, where uploaded files live (for files such as 3D models or JSON). Other sites and WebSockets are blocked.
 - Libraries only from esm.sh (for example `import gsap from "https://esm.sh/gsap@3.12.5"`), cdnjs.cloudflare.com, cdn.jsdelivr.net/npm/ or ajax.googleapis.com, with a pinned version. Pro and Team snippets can also use unpkg.com, ga.jspm.io, cdn.jsdelivr.net/gh/, raw.githack.com, cdn.statically.io and assets.codepen.io.
 - Google Fonts and Bunny Fonts stylesheets and https images work.
-- Trusted domains (Pro, Team): the user can add their own domains in Settings, and private or unlisted snippets may then load from and fetch from them (their API, their CDN). Public snippets can't use them; `publish_playground` returns a warning if one does, so suggest unlisted. Guide: https://putcode.dev/docs/trusted-domains
+- Trusted domains (Pro, Team): the user can add their own domains in Settings, and their snippets may then load from and fetch from them (their API, their CDN). Snippets listed in Explore can't use them; `publish_playground` returns a warning if one does, so suggest publishing with `show_in_explore` false. Guide: https://putcode.dev/docs/trusted-domains
 - Web Workers, WebAssembly, WebGPU and eval are off, and previews that keep the browser busy are paused. Keep animations light.
 
 ## Limits
