@@ -2,7 +2,7 @@
 name: putcode
 description: When the user wants to save HTML, CSS or JS from this conversation as a reusable snippet, or to find, open, reuse, fork, edit, publish or organize the snippets in their Putcode library or their team's. Also when they mention Putcode, "my snippets", a snippet or component library, saving a button, card or layout for later, starting from an existing UI snippet, or showing a snippet on their own domain.
 metadata:
-  version: 1.4.0
+  version: 1.4.1
 ---
 
 # Putcode
@@ -61,6 +61,7 @@ Write plain HTML, CSS and vanilla JavaScript by default. Use React, JSX or TypeS
 
 The script can be JavaScript (the default), JSX, TypeScript or TSX. Pass `js_lang` (`jsx`, `ts` or `tsx`) to `create_playground` or `update_playground`, and Putcode compiles the code to JavaScript when the preview runs. Types are removed, not checked.
 
+- Write React as JSX, not hand-written `React.createElement` calls in plain `js`. Match the user's words: React or JSX → `jsx`; TSX, or TypeScript with React → `tsx` with real types; TypeScript without React → `ts`.
 - JSX becomes `React.createElement`, so import React from esm.sh: `import React, { useState } from "https://esm.sh/react@19.3.1"`.
 - Mount into an element in the HTML, like `<div id="root"></div>`, with `import { createRoot } from "https://esm.sh/react-dom@19.3.1/client?deps=react@19.3.1"`. Keep `react` and `react-dom` on the same version, so only one React loads.
 - There's no package.json or build step. Other npm packages load from esm.sh the same way.
