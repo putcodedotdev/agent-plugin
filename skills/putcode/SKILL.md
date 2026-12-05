@@ -2,7 +2,7 @@
 name: putcode
 description: When the user wants to save HTML, CSS or JS from this conversation as a reusable snippet, or to find, open, reuse, fork, edit, publish or organize the snippets in their Putcode library or their team's. Also when they mention Putcode, "my snippets", a snippet or component library, saving a button, card or layout for later, starting from an existing UI snippet, or showing a snippet on their own domain.
 metadata:
-  version: 1.3.0
+  version: 1.3.1
 ---
 
 # Putcode
@@ -56,6 +56,8 @@ Putcode is a library, not a marketplace or store. Nothing is bought or sold.
 - **Favorites:** `save_favorite` and `get_my_favorites`.
 
 ## React, JSX and TypeScript
+
+Write plain HTML, CSS and vanilla JavaScript by default. Use React, JSX or TypeScript only when the user asks for them, or when the code they want saved already uses them.
 
 The script can be JavaScript (the default), JSX, TypeScript or TSX. Pass `js_lang` (`jsx`, `ts` or `tsx`) to `create_playground` or `update_playground`, and Putcode compiles the code to JavaScript when the preview runs. Types are removed, not checked.
 
