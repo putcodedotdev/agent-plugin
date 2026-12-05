@@ -2,7 +2,7 @@
 name: putcode
 description: When the user wants to save HTML, CSS or JS from this conversation as a reusable snippet, or to find, open, reuse, fork, edit, publish or organize the snippets in their Putcode library or their team's. Also when they mention Putcode, "my snippets", a snippet or component library, saving a button, card or layout for later, starting from an existing UI snippet, or showing a snippet on their own domain.
 metadata:
-  version: 1.4.1
+  version: 1.5.0
 ---
 
 # Putcode
@@ -59,12 +59,14 @@ Putcode is a library, not a marketplace or store. Nothing is bought or sold.
 
 Write plain HTML, CSS and vanilla JavaScript by default. Use React, JSX or TypeScript only when the user asks for them, or when the code they want saved already uses them.
 
-The script can be JavaScript (the default), JSX, TypeScript or TSX. Pass `js_lang` (`jsx`, `ts` or `tsx`) to `create_playground` or `update_playground`, and Putcode compiles the code to JavaScript when the preview runs. Types are removed, not checked.
+The script can be JavaScript (the default), JSX, TypeScript or TSX. Pass `js_lang` (`jsx`, `ts` or `tsx`) to `create_playground` or `update_playground`, and Putcode compiles the code to JavaScript when the preview runs. Types are removed, not checked. If you leave `js_lang` out, Putcode detects it from the code, but set it anyway.
 
 - Write React as JSX, not hand-written `React.createElement` calls in plain `js`. Match the user's words: React or JSX → `jsx`; TSX, or TypeScript with React → `tsx` with real types; TypeScript without React → `ts`.
-- JSX becomes `React.createElement`, so import React from esm.sh: `import React, { useState } from "https://esm.sh/react@19.3.1"`.
-- Mount into an element in the HTML, like `<div id="root"></div>`, with `import { createRoot } from "https://esm.sh/react-dom@19.3.1/client?deps=react@19.3.1"`. Keep `react` and `react-dom` on the same version, so only one React loads.
-- There's no package.json or build step. Other npm packages load from esm.sh the same way.
+- Import packages by name, as in a project: `import React, { useState } from "react"`, `import { createRoot } from "react-dom/client"`, `import confetti from "canvas-confetti"`. They load from esm.sh, all built against one copy of React.
+- Pin versions with `packages`, like `{"canvas-confetti": "1.9.3"}`. React and react-dom default to 19.3.1; anything unpinned loads its latest release.
+- JSX becomes `React.createElement`, so import React.
+- Mount into an element in the HTML, like `<div id="root"></div>`. A component that's `export default` and never rendered is mounted into `#root` for you.
+- There's no package.json or build step.
 - When you load a snippet, `get_playground` returns its `js_lang`. Keep it when you edit or reuse the code.
 
 ## SCSS, Sass and Less
