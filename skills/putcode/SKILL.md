@@ -2,7 +2,7 @@
 name: putcode
 description: When the user wants to save HTML, CSS or JS from this conversation as a reusable snippet, or to find, open, reuse, fork, edit, publish or organize the snippets in their Putcode library or their team's. Also when they mention Putcode, "my snippets", a snippet or component library, saving a button, card or layout for later, starting from an existing UI snippet, or showing a snippet on their own domain.
 metadata:
-  version: 1.6.0
+  version: 1.7.0
 ---
 
 # Putcode
@@ -19,6 +19,8 @@ Putcode is a library, not a marketplace or store. Nothing is bought or sold.
   - the user's own snippets: `get_my_playgrounds`
   - their teams' libraries: `list_teams`, then `get_team_playgrounds`
   - public snippets: `search_playgrounds`, or `search_components` for ones with usage notes
+  - well-liked public snippets, optionally in one category: `list_popular`
+  - the user's snippets that have usage notes: `list_my_components`
 - **Check the account** with `get_my_profile` if you need the user's plan, permissions or publish setting.
 
 ## Reuse a snippet
@@ -44,6 +46,7 @@ Putcode is a library, not a marketplace or store. Nothing is bought or sold.
 
 - `update_playground` changes only the fields you pass and records a revision each call, so make the changes together rather than in many small saves.
 - In a team library, editors and admins can edit; publishing and deleting need the creator or a team admin.
+- `delete_playground` removes a snippet and all its revisions for good. Only call it after the user clearly says yes to deleting that snippet.
 
 ## Publish
 
@@ -98,7 +101,8 @@ Pro and Team users can show a snippet on a domain they already own, like `game.e
 2. Confirm the hostname and the snippet with the user, then `add_custom_domain`.
 3. Ask which DNS provider or registrar manages the domain, then `check_custom_domain` with that provider to get plain steps for the one record they need. Walk them through it.
 4. After they've saved the record, `check_custom_domain` again. It usually goes live within a few minutes.
-5. `point_custom_domain` shows a different snippet on the same domain, with no DNS change. `remove_custom_domain` only with the user's clear yes.
+5. `list_custom_domains` shows the user's domains, which snippet each one shows, and whether it's live.
+6. `point_custom_domain` shows a different snippet on the same domain, with no DNS change. `remove_custom_domain` only with the user's clear yes.
 
 Subdomains work with any DNS provider. A root domain like `example.com` only works if the provider supports ALIAS, ANAME or CNAME flattening.
 
@@ -111,6 +115,7 @@ Snippets run in an isolated sandbox. Keep code self-contained:
 - Google Fonts and Bunny Fonts stylesheets and https images work.
 - Trusted domains (Pro, Team): the user can add their own domains in Settings, and their snippets may then load from and fetch from them (their API, their CDN). Snippets listed in Explore can't use them; `publish_playground` returns a warning if one does, so suggest publishing with `show_in_explore` false. Guide: https://putcode.dev/docs/trusted-domains
 - Web Workers, WebAssembly, WebGPU and eval are off, and previews that keep the browser busy are paused. Keep animations light.
+- Snippets can download files they make, like a CSV, PNG or MIDI export, with a link that has the `download` attribute.
 
 ## Limits
 
