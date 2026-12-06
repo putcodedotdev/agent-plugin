@@ -63,7 +63,7 @@ The script can be JavaScript (the default), JSX, TypeScript or TSX. Pass `js_lan
 
 - Write React as JSX, not hand-written `React.createElement` calls in plain `js`. Match the user's words: React or JSX → `jsx`; TSX, or TypeScript with React → `tsx` with real types; TypeScript without React → `ts`.
 - Import packages by name, as in a project: `import React, { useState } from "react"`, `import { createRoot } from "react-dom/client"`, `import confetti from "canvas-confetti"`. They load from esm.sh, all built against one copy of React.
-- Pin versions with `packages`, like `{"canvas-confetti": "1.9.3"}`. React and react-dom default to 19.3.1; anything unpinned loads its latest release.
+- Pin versions with `packages`, like `{"canvas-confetti": "1.9.3"}`. React and react-dom default to the newest React 19 release; anything unpinned loads its latest release.
 - JSX becomes `React.createElement`, so import React.
 - Mount into an element in the HTML, like `<div id="root"></div>`. A component that's `export default` and never rendered is mounted into `#root` for you.
 - There's no package.json or build step.

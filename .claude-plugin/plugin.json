@@ -1,7 +1,7 @@
 {
   "name": "putcode",
   "displayName": "Putcode",
-  "version": "1.6.3",
+  "version": "1.6.4",
   "description": "Your code snippet library. Save the HTML, CSS and JS you build with any agent, each with a live preview, then find, fork and reuse it from any app that speaks MCP, on your own or with your team.",
   "author": {
     "name": "Putcode",
