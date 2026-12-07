@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: JSON parses
-        run: jq empty plugin.json mcp.json .claude-plugin/plugin.json .mcp.json server.json
+        run: jq empty plugin.json mcp.json .claude-plugin/plugin.json .mcp.json server.json glama.json
       - name: Versions match
         run: |
           portable=$(jq -r .version plugin.json)
