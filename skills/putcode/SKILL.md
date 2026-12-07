@@ -2,7 +2,7 @@
 name: putcode
 description: When the user wants to save HTML, CSS or JS from this conversation as a reusable snippet, or to find, open, reuse, fork, edit, publish or organize the snippets in their Putcode library or their team's. Also when they mention Putcode, "my snippets", a snippet or component library, saving a button, card or layout for later, starting from an existing UI snippet, or showing a snippet on their own domain.
 metadata:
-  version: 1.7.0
+  version: 1.8.0
 ---
 
 # Putcode
@@ -17,17 +17,16 @@ Putcode is a library, not a marketplace or store. Nothing is bought or sold.
 - **Saving? Just save.** When the user asks to save something, call `create_playground` right away. Don't search first.
 - **Search only when asked.** When the user wants to find, look up or reuse something, search:
   - the user's own snippets: `get_my_playgrounds`
-  - their teams' libraries: `list_teams`, then `get_team_playgrounds`
-  - public snippets: `search_playgrounds`, or `search_components` for ones with usage notes
-  - well-liked public snippets, optionally in one category: `list_popular`
-  - the user's snippets that have usage notes: `list_my_components`
+  - their teams' libraries: `list_teams`, then `get_my_playgrounds` with `team`
+  - public snippets: `search_playgrounds`; `sort: "popular"` for well-liked ones, optionally in one category
+  - only snippets with usage notes: add `with_usage_notes: true` to either search
 - **Check the account** with `get_my_profile` if you need the user's plan, permissions or publish setting.
 
 ## Reuse a snippet
 
 1. Find it (see above), then load the code with `get_playground`.
 2. Use the code as the starting point the user asked for. Adapt names, colors and sizes to their project; keep what makes it work.
-3. If it has usage notes (`get_component`), follow them: they say which classes or custom properties to change and what it depends on.
+3. If `get_playground` returns `usage_notes`, follow them: they say which classes or custom properties to change and what it depends on.
 4. To keep a changed copy of someone else's public snippet, `fork_playground` it into the user's library. Forks keep a link back to the original.
 5. If a snippet comes back with `code_locked` and no source, its owner chose not to share the code. Link to it and describe it, but don't try to rebuild or copy it.
 
@@ -40,7 +39,7 @@ Putcode is a library, not a marketplace or store. Nothing is bought or sold.
    - A fitting category (`list_categories`) and 3 to 5 tags help it get found later.
 2. **`create_playground`.** It always makes a **private draft**. Pass `team` to save into a team library instead of the user's own.
 3. **Report.** Give the user the title and the `url` the tool returned, so they can open the preview.
-4. **Usage notes (optional).** For something meant to be reused, add notes with `save_component`: how to use it, what to change, dependencies, and the browsers it was tested in.
+4. **Usage notes (optional).** For something meant to be reused, add notes with `update_playground` and `usage_notes`: how to use it, what to change, dependencies, and the browsers it was tested in.
 
 ## Edit a snippet
 
@@ -99,8 +98,8 @@ Pro and Team users can show a snippet on a domain they already own, like `game.e
 
 1. `get_my_profile` says whether the plan includes custom domains and how many are left. On Free, point the user to https://putcode.dev/pricing.
 2. Confirm the hostname and the snippet with the user, then `add_custom_domain`.
-3. Ask which DNS provider or registrar manages the domain, then `check_custom_domain` with that provider to get plain steps for the one record they need. Walk them through it.
-4. After they've saved the record, `check_custom_domain` again. It usually goes live within a few minutes.
+3. Ask which DNS provider or registrar manages the domain, then `list_custom_domains` with the `hostname` and that `dns_provider` to get plain steps for the one record they need. Walk them through it.
+4. After they've saved the record, call `list_custom_domains` with the `hostname` again to check it. It usually goes live within a few minutes.
 5. `list_custom_domains` shows the user's domains, which snippet each one shows, and whether it's live.
 6. `point_custom_domain` shows a different snippet on the same domain, with no DNS change. `remove_custom_domain` only with the user's clear yes.
 
