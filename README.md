@@ -12,6 +12,23 @@ Snippets are private drafts until you publish them, as unlisted (link only) or p
 
 Sign in with email or Google the first time you're asked. Pricing: https://putcode.dev/pricing
 
+## Install in Claude
+
+Claude Code:
+
+```
+/plugin install putcode --marketplace putcodedotdev/agent-plugin
+```
+
+On Claude Code before 2.1.275, add the marketplace first:
+
+```
+/plugin marketplace add putcodedotdev/agent-plugin
+/plugin install putcode@putcode
+```
+
+claude.ai and the Claude desktop app: Customize → Plugins → Add marketplace, then enter `putcodedotdev/agent-plugin`.
+
 ## What's in here
 
 The Putcode MCP connector (`https://putcode.dev/mcp`) and a skill that teaches the assistant how to find, reuse, save, edit and organize snippets in your library.
