@@ -8,7 +8,12 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
-            "client": { "mode": "dcr" }
+            "authorizationUrl": "https://putcode.dev/oauth/authorize",
+            "tokenUrl": "https://putcode.dev/oauth/token",
+            "registrationUrl": "https://putcode.dev/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
           }
         }
       }
