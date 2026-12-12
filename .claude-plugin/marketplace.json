@@ -1,0 +1,19 @@
+{
+  "name": "putcode",
+  "owner": {
+    "name": "Putcode",
+    "email": "support@putcode.dev"
+  },
+  "metadata": {
+    "description": "Putcode for Claude: a code snippet library you can save to, search and reuse from any chat."
+  },
+  "plugins": [
+    {
+      "name": "putcode",
+      "source": "./",
+      "description": "Save the HTML, CSS and JS you build with Claude to your Putcode library, then find, fork and reuse it later, on your own or with your team.",
+      "category": "development",
+      "homepage": "https://putcode.dev"
+    }
+  ]
+}
