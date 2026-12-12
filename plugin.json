@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "putcode",
-  "version": "1.8.1",
+  "version": "1.8.2",
   "description": "Your code snippet library. Save the HTML, CSS and JS you build with any agent, each with a live preview, then find, fork and reuse it from any app that speaks MCP, on your own or with your team.",
   "author": {
     "name": "Putcode",
@@ -82,16 +82,16 @@
           ],
           "negative": [
             {
-              "description": "A general knowledge question. Nothing to save or load, so the plugin should not trigger.",
-              "prompt": "What is the capital of Australia?"
+              "description": "Code written in the chat with no request to save, find or reuse it. Putcode stores snippets like this, but the user only wants the code, so the plugin should not trigger.",
+              "prompt": "Write me a CSS gradient button with a hover animation."
             },
             {
-              "description": "A one-off coding question with no mention of saving or a snippet library. The plugin should not trigger.",
-              "prompt": "What's the difference between flexbox and grid in CSS?"
+              "description": "Saving code to another service. It mentions saving code and sharing with a team, which Putcode does, but the user named GitHub Gist, so the plugin should not trigger.",
+              "prompt": "Save this code as a GitHub Gist so I can share it with my team."
             },
             {
-              "description": "Asking to buy a UI kit. Putcode is a personal library, not a store, so the plugin should not trigger.",
-              "prompt": "Where can I buy a premium UI kit for my startup?"
+              "description": "A custom domain for a site hosted elsewhere. Putcode has custom-domain tools, but this site is on Vercel, so the plugin should not trigger.",
+              "prompt": "How do I connect my custom domain to my Vercel site?"
             }
           ]
         },
