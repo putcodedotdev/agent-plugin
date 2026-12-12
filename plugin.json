@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "putcode",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "Your code snippet library. Save the HTML, CSS and JS you build with any agent, each with a live preview, then find, fork and reuse it from any app that speaks MCP, on your own or with your team.",
   "author": {
     "name": "Putcode",
@@ -11,16 +11,29 @@
   "homepage": "https://putcode.dev",
   "repository": "https://github.com/putcodedotdev/agent-plugin",
   "license": "MIT",
-  "keywords": ["putcode", "snippets", "code-snippets", "css", "html", "javascript", "ui-components", "snippet-library", "teams"],
+  "keywords": [
+    "putcode",
+    "snippets",
+    "code-snippets",
+    "css",
+    "html",
+    "javascript",
+    "ui-components",
+    "snippet-library",
+    "teams"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Putcode",
         "shortDescription": "Your code snippet library",
-        "longDescription": "Putcode keeps the HTML, CSS and JS you build with AI in one library, each snippet with a live preview. Save a button, card or layout from this chat, find it again in your next one, fork public snippets and adapt them, group snippets into collections, and share a library with your team. Snippets are private drafts until you choose to publish them, as unlisted (link only) or public.",
+        "longDescription": "Save the code you build in ChatGPT and pick it up again later. Ask ChatGPT to save a button, card, layout or small app, and Putcode keeps it as a snippet with a live preview and its own link. In your next chat, ask for it back and carry on where you left off.\n\nTry asking:\n- \"Save this pricing table to Putcode.\"\n- \"Get my navbar snippet and make it work on mobile.\"\n- \"Is there a loading spinner on Putcode I could start from?\"\n- \"Add my Primary button to my UI kit collection.\"\n- \"Publish my landing page as unlisted and give me the link.\"\n\nUse it for UI components you reuse across projects, design-system pieces, landing pages and prototypes, small games and demos, and code you want to show a client or teammate.\n\nWhat you get:\n- A live preview for every snippet: HTML, CSS and JavaScript, plus TypeScript, JSX, SCSS, Less and Markdown, and npm packages with plain imports\n- A saved version on every change, so you can go back to an earlier one\n- Collections to group snippets, and favorites to keep track of ones you like\n- Public snippets from other people to search, fork and adapt, with credit to the original\n- Private by default: nothing is public until you publish it, as unlisted (link only) or public\n- A shared team library that everyone on the team can save to from their own chats (Team plan)\n- Snippets on your own domain, and uploads for images, fonts and other files (Pro and Team)\n\nSign in with your Putcode account, or create a free one when you connect.",
         "developerName": "Putcode",
         "category": "Developer Tools",
-        "capabilities": ["Read", "Write"],
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
         "websiteURL": "https://putcode.dev",
         "privacyPolicyURL": "https://putcode.dev/privacy",
         "termsOfServiceURL": "https://putcode.dev/terms",
@@ -82,7 +95,7 @@
             }
           ]
         },
-        "demo_recording_url": "REPLACE_WITH_DEMO_VIDEO_URL"
+        "demo_recording_url": "https://youtu.be/h4yKmoIt6VY"
       },
       "publication": {
         "release_notes": "Write React components in JSX or TypeScript; Putcode compiles them for the preview. Upload images, fonts, media and data files for your snippets (Pro and Team)."
