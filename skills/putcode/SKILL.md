@@ -2,7 +2,7 @@
 name: putcode
 description: When the user wants to save HTML, CSS or JS from this conversation as a reusable snippet, or to find, open, reuse, fork, edit, publish or organize the snippets in their Putcode library or their team's. Also when they mention Putcode, "my snippets", a snippet or component library, saving a button, card or layout for later, starting from an existing UI snippet, or showing a snippet on their own domain.
 metadata:
-  version: 1.8.2
+  version: 1.8.3
 ---
 
 # Putcode
