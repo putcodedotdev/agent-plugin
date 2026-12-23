@@ -8,8 +8,8 @@ This repo is the Putcode agent plugin: one skill plus an MCP config pointing at 
 | ------------------------------------ | ------------------------------------------------------------------------------------ |
 | `plugin.json`                        | Portable Agent Plugins manifest; OpenAI listing and review fields under `extensions.com.openai` |
 | `mcp.json`                           | MCP server for OpenAI (`streamable-http`, OAuth with DCR)                            |
-| `.claude-plugin/plugin.json`         | Claude plugin manifest (claude.ai, Cowork, Claude Code)                              |
-| `.mcp.json`                          | MCP server for Claude (`type: http`; Claude finds OAuth from the server itself)      |
+| `claude/`                            | The Claude plugin, submitted to Claude's directory: its own `.claude-plugin/plugin.json` and icon, `.mcp.json` (`type: http`), and a copy of the skill. Claude's directory refuses the rest of this repo, so only this folder is submitted |
+| `.claude-plugin/marketplace.json`    | Claude Code marketplace; installs `./claude`                                          |
 | `skills/putcode/SKILL.md`            | The workflow: find and reuse, save, edit, publish and organize snippets              |
 | `skills/putcode/agents/openai.yaml`  | Skill interface and its MCP dependency                                               |
 | `server.json`                        | Official MCP Registry entry (`dev.putcode/putcode`), published with `mcp-publisher`  |
@@ -22,9 +22,10 @@ This repo is the Putcode agent plugin: one skill plus an MCP config pointing at 
 - No `.DS_Store` files, symlinks or submodules.
 - The tools describe themselves. The skill teaches the workflow, not tool parameters. When a tool changes on the server, check the skill still matches.
 - Keep `SKILL.md` under 300 lines and app-neutral.
-- Bump `version` in `plugin.json`, `.claude-plugin/plugin.json` and `metadata.version` in `SKILL.md` together. CI checks they match.
+- Bump `version` in `plugin.json`, `claude/.claude-plugin/plugin.json` and `metadata.version` in `SKILL.md` together. CI checks they match.
+- `claude/skills/putcode/SKILL.md` is a copy of `skills/putcode/SKILL.md` (no symlinks allowed). Copy it after every skill edit; CI checks they're identical.
 - Changing the manifest, skill or MCP config needs a new ZIP and another OpenAI review, and a new submission in Claude's developer portal (claude.ai/directory/manage). Tool changes on the server go live after OpenAI's automatic rescan.
-- Run `claude plugin validate .` before submitting to Claude.
+- Run `claude plugin validate claude` before submitting to Claude, and submit the `claude` folder.
 - OpenAI reads the review test cases (exactly 5 positive, 3 negative), the demo video and the release notes from `plugin.json`. The reviewer account must already hold a snippet called **Primary button** and a collection called **UI kit**, as the test cases expect.
 - Reviewer credentials never go in the ZIP; enter them in the OpenAI dashboard's review form. The reviewer account must sign in without an emailed code or MFA.
 - Commits are authored only by the maintainer (no AI co-author trailers). This is a public repo.
@@ -48,5 +49,5 @@ Tool changes on the server need no republish; the entry only points at the URL. 
 From a clean checkout of the version you're submitting:
 
 ```
-git archive --format=zip -o ../putcode-plugin.zip HEAD -- . ':!.github' ':!.claude-plugin' ':!.mcp.json' ':!AGENTS.md' ':!LICENSE' ':!README.md' ':!.gitignore' ':!server.json'
+git archive --format=zip -o ../putcode-plugin.zip HEAD -- . ':!.github' ':!.claude-plugin' ':!claude' ':!AGENTS.md' ':!LICENSE' ':!README.md' ':!.gitignore' ':!server.json'
 ```

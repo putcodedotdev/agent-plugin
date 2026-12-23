@@ -33,7 +33,7 @@ claude.ai and the Claude desktop app: Customize → Plugins → Add marketplace,
 
 The Putcode MCP connector (`https://putcode.dev/mcp`) and a skill that teaches the assistant how to find, reuse, save, edit and organize snippets in your library.
 
-Agent Plugins hosts (ChatGPT, Codex and others) read `plugin.json` and `mcp.json`. Claude (claude.ai, Cowork, Claude Code) reads `.claude-plugin/plugin.json` and `.mcp.json`. Any other agent or harness can connect straight to `https://putcode.dev/mcp`; setup for each one is at https://putcode.dev/docs/mcp.
+Agent Plugins hosts (ChatGPT, Codex and others) read `plugin.json` and `mcp.json`. Claude (claude.ai, Cowork, Claude Code) uses the `claude` folder, which has its own manifest, MCP config and a copy of the skill. Any other agent or harness can connect straight to `https://putcode.dev/mcp`; setup for each one is at https://putcode.dev/docs/mcp.
 
 ## Data
 

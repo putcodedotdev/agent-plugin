@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "putcode",
-      "source": "./",
+      "source": "./claude",
       "description": "Save the HTML, CSS and JS you build with Claude to your Putcode library, then find, fork and reuse it later, on your own or with your team.",
       "category": "development",
       "homepage": "https://putcode.dev"

@@ -10,14 +10,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: JSON parses
-        run: jq empty plugin.json mcp.json .claude-plugin/plugin.json .mcp.json server.json glama.json
+        run: jq empty plugin.json mcp.json .claude-plugin/marketplace.json claude/.claude-plugin/plugin.json claude/.mcp.json server.json glama.json
       - name: Versions match
         run: |
           portable=$(jq -r .version plugin.json)
-          claude=$(jq -r .version .claude-plugin/plugin.json)
+          claude=$(jq -r .version claude/.claude-plugin/plugin.json)
           skill=$(sed -n 's/^  version: //p' skills/putcode/SKILL.md)
           echo "portable=$portable claude=$claude skill=$skill"
           [ "$portable" = "$skill" ] && [ "$claude" = "$skill" ]
+      - name: Claude copy of the skill matches
+        run: cmp skills/putcode/SKILL.md claude/skills/putcode/SKILL.md
       - name: Skill under 300 lines
         run: '[ "$(wc -l < skills/putcode/SKILL.md)" -le 300 ]'
       - name: Registry description at most 100 characters
