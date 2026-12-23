@@ -2,7 +2,7 @@
 name: putcode
 description: When the user wants to save HTML, CSS or JS from this conversation as a reusable snippet, or to find, open, reuse, fork, edit, publish or organize the snippets in their Putcode library or their team's. Also when they mention Putcode, "my snippets", a snippet or component library, saving a button, card or layout for later, starting from an existing UI snippet, or showing a snippet on their own domain.
 metadata:
-  version: 1.8.3
+  version: 1.8.4
 ---
 
 # Putcode
@@ -55,7 +55,7 @@ Putcode is a library, not a marketplace or store. Nothing is bought or sold.
 ## Organize
 
 - **Collections** group snippets without moving them: `list_collections`, `create_collection`, `add_to_collection`, `remove_from_collection`, `get_collection`. One snippet can be in several collections.
-- **Favorites:** `save_favorite` and `get_my_favorites`.
+- **Favorites:** `save_favorite` and `get_my_favorites`. Unfavorite (`favorite: false`) only when the user asks.
 
 ## React, JSX and TypeScript
 
@@ -101,7 +101,7 @@ Pro and Team users can show a snippet on a domain they already own, like `game.e
 3. Ask which DNS provider or registrar manages the domain, then `list_custom_domains` with the `hostname` and that `dns_provider` to get plain steps for the one record they need. Walk them through it.
 4. After they've saved the record, call `list_custom_domains` with the `hostname` again to check it. It usually goes live within a few minutes.
 5. `list_custom_domains` shows the user's domains, which snippet each one shows, and whether it's live.
-6. `point_custom_domain` shows a different snippet on the same domain, with no DNS change. `remove_custom_domain` only with the user's clear yes.
+6. `point_custom_domain` shows a different snippet on the same domain, with no DNS change. It replaces what visitors see right away, so confirm the domain and the snippet first. `remove_custom_domain` only with the user's clear yes.
 
 Subdomains work with any DNS provider. A root domain like `example.com` only works if the provider supports ALIAS, ANAME or CNAME flattening.
 
