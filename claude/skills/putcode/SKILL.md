@@ -2,7 +2,7 @@
 name: putcode
 description: When the user wants to save HTML, CSS or JS from this conversation as a reusable snippet, or to find, open, reuse, fork, edit, publish or organize the snippets in their Putcode library or their team's. Also when they mention Putcode, "my snippets", a snippet or component library, saving a button, card or layout for later, starting from an existing UI snippet, or showing a snippet on their own domain.
 metadata:
-  version: 1.8.5
+  version: 1.8.6
 ---
 
 # Putcode
@@ -93,7 +93,7 @@ Uploaded files are public to anyone with the address. Never upload anything priv
 
 ## Custom domains
 
-Pro and Team users can show a snippet on a domain they already own, like `game.example.com`. Putcode never buys or registers domains.
+Pro and Team users can show a snippet on a domain they already own, like `game.example.com`. Putcode never buys or registers domains. Anyone can see a snippet on a custom domain, even if the snippet itself is a private draft, so say so before connecting one.
 
 1. `get_my_profile` says whether the plan includes custom domains and how many are left. On Free, point the user to https://putcode.dev/pricing.
 2. Confirm the hostname and the snippet with the user, then `add_custom_domain`.
