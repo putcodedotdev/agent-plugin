@@ -2,7 +2,7 @@
 name: putcode
 description: When the user wants to save HTML, CSS or JS from this conversation as a reusable snippet, or to find, open, reuse, fork, edit, publish or organize the snippets in their Putcode library or their team's. Also when they mention Putcode, "my snippets", a snippet or component library, saving a button, card or layout for later, starting from an existing UI snippet, or showing a snippet on their own domain.
 metadata:
-  version: 1.8.6
+  version: 1.8.7
 ---
 
 # Putcode
@@ -79,45 +79,45 @@ Pass `css_lang` (`scss`, `sass` for the indented syntax, or `less`) to `create_p
 - Keep the styles in one file. `@import` or `@use` of other files and Less `@plugin` aren't supported. Built-in Sass modules like `@use "sass:math"` work.
 - If the styles don't compile, the response includes `css_error` with the line. Fix it and call `update_playground` again.
 - When you load a snippet, `get_playground` returns its `css_lang`. Keep it when you edit or reuse the code.
-- Markup can be Markdown: set `html_lang` to `markdown` when the user asks for Markdown or the snippet is mostly prose. GitHub-flavoured Markdown becomes HTML in the preview, raw HTML mixes in (blank lines around HTML blocks), and css styles both. Guide: https://putcode.dev/docs/markdown
+- Markup can be Markdown: set `html_lang` to `markdown` when the user asks for Markdown or the snippet is mostly prose. GitHub-flavoured Markdown becomes HTML in the preview, raw HTML mixes in (blank lines around HTML blocks), and css styles both. Putcode's docs have a Markdown guide.
 
 ## Files
 
 Pro and Team users can upload images, fonts, audio, video, data files, scripts (.js) and stylesheets (.css), up to 10 MB each, for their snippets. Uploaded scripts and stylesheets load with `<script src>` and `<link rel="stylesheet">`.
 
-1. `upload_file` returns the file's address on `https://assets.putcode.dev/…`. Pass `team` to put it in a team's shared files.
+1. `upload_file` returns the file's permanent address on Putcode's file host. Pass `team` to put it in a team's shared files.
 2. Use that address in the snippet: an `img` or `video` src, a CSS `url()`, `@font-face`, or `fetch`.
 3. `list_files` shows what's already uploaded and how much storage is used. Reuse a file instead of uploading it again.
 
-Uploaded files are public to anyone with the address. Never upload anything private. On Free, point the user to https://putcode.dev/pricing.
+Uploaded files are public to anyone with the address. Never upload anything private. On Free, point the user to the Pricing page on Putcode.
 
 ## Custom domains
 
-Pro and Team users can show a snippet on a domain they already own, like `game.example.com`. Putcode never buys or registers domains. Anyone can see a snippet on a custom domain, even if the snippet itself is a private draft, so say so before connecting one.
+Pro and Team users can show a snippet on a domain they already own, like a subdomain of their own site. Putcode never buys or registers domains. Anyone can see a snippet on a custom domain, even if the snippet itself is a private draft, so say so before connecting one.
 
-1. `get_my_profile` says whether the plan includes custom domains and how many are left. On Free, point the user to https://putcode.dev/pricing.
+1. `get_my_profile` says whether the plan includes custom domains and how many are left. On Free, point the user to the Pricing page on Putcode.
 2. Confirm the hostname and the snippet with the user, then `add_custom_domain`.
 3. Ask which DNS provider or registrar manages the domain, then `list_custom_domains` with the `hostname` and that `dns_provider` to get plain steps for the one record they need. Walk them through it.
 4. After they've saved the record, call `list_custom_domains` with the `hostname` again to check it. It usually goes live within a few minutes.
 5. `list_custom_domains` shows the user's domains, which snippet each one shows, and whether it's live.
 6. `point_custom_domain` shows a different snippet on the same domain, with no DNS change. It replaces what visitors see right away, so confirm the domain and the snippet first. `remove_custom_domain` only with the user's clear yes.
 
-Subdomains work with any DNS provider. A root domain like `example.com` only works if the provider supports ALIAS, ANAME or CNAME flattening.
+Subdomains work with any DNS provider. A root domain (no subdomain) only works if the provider supports ALIAS, ANAME or CNAME flattening.
 
 ## Preview rules
 
 Snippets run in an isolated sandbox. Keep code self-contained:
 
-- No API calls: fetch and XHR only reach the library hosts listed next and assets.putcode.dev, where uploaded files live (for files such as 3D models or JSON). Other sites and WebSockets are blocked.
-- Libraries only from the code hosts the Putcode server's instructions list (esm.sh, cdnjs, jsDelivr and Google's library host), with a pinned version. Pro and Team snippets can also use unpkg.com, ga.jspm.io, cdn.jsdelivr.net/gh/, raw.githack.com, cdn.statically.io and assets.codepen.io.
+- No API calls: fetch and XHR only reach the library hosts listed next and Putcode's file host, where uploaded files live (for files such as 3D models or JSON). Other sites and WebSockets are blocked.
+- Libraries only from the code hosts the Putcode server's instructions list, with a pinned version. Pro and Team snippets can use a few more hosts, also listed there.
 - Google Fonts and Bunny Fonts stylesheets and https images work.
-- Trusted domains (Pro, Team): the user can add their own domains in Settings, and their snippets may then load from and fetch from them (their API, their CDN). Snippets listed in Explore can't use them; `publish_playground` returns a warning if one does, so suggest publishing with `show_in_explore` false. Guide: https://putcode.dev/docs/trusted-domains
+- Trusted domains (Pro, Team): the user can add their own domains in Settings, and their snippets may then load from and fetch from them (their API, their CDN). Snippets listed in Explore can't use them; `publish_playground` returns a warning if one does, so suggest publishing with `show_in_explore` false. Putcode's docs have a trusted domains guide.
 - Web Workers, WebAssembly, WebGPU and eval are off, and previews that keep the browser busy are paused. Keep animations light.
 - Snippets can let people save files they make, like a CSV, PNG or MIDI export, from a link.
 
 ## Limits
 
-On the Free plan a user can hold up to 100 public and 10 private or unlisted snippets, with smaller size and request limits. If a tool returns a plan limit, tell the user and point them to https://putcode.dev/pricing; don't work around it.
+On the Free plan a user can hold up to 100 public and 10 private or unlisted snippets, with smaller size and request limits. If a tool returns a plan limit, tell the user and point them to the Pricing page on Putcode; don't work around it.
 
 ## Care
 
