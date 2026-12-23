@@ -2,7 +2,7 @@
 name: putcode
 description: When the user wants to save HTML, CSS or JS from this conversation as a reusable snippet, or to find, open, reuse, fork, edit, publish or organize the snippets in their Putcode library or their team's. Also when they mention Putcode, "my snippets", a snippet or component library, saving a button, card or layout for later, starting from an existing UI snippet, or showing a snippet on their own domain.
 metadata:
-  version: 1.8.4
+  version: 1.8.5
 ---
 
 # Putcode
@@ -64,11 +64,10 @@ Write plain HTML, CSS and vanilla JavaScript by default. Use React, JSX or TypeS
 The script can be JavaScript (the default), JSX, TypeScript or TSX. Pass `js_lang` (`jsx`, `ts` or `tsx`) to `create_playground` or `update_playground`, and Putcode compiles the code to JavaScript when the preview runs. Types are removed, not checked. If you leave `js_lang` out, Putcode detects it from the code, but set it anyway.
 
 - Write React as JSX, not hand-written `React.createElement` calls in plain `js`. Match the user's words: React or JSX → `jsx`; TSX, or TypeScript with React → `tsx` with real types; TypeScript without React → `ts`.
-- Import packages by name, as in a project: `import React, { useState } from "react"`, `import { createRoot } from "react-dom/client"`, `import confetti from "canvas-confetti"`. They load from esm.sh, all built against one copy of React.
-- Pin versions with `packages`, like `{"canvas-confetti": "1.9.3"}`. React and react-dom default to the newest React 19 release; anything unpinned loads its latest release.
-- JSX becomes `React.createElement`, so import React.
+- For React and other libraries, follow the Putcode server's instructions: they say how to bring libraries in by name and pin their versions. React defaults to the newest React 19 release.
+- JSX becomes `React.createElement`, so bring React into scope.
 - Mount into an element in the HTML, like `<div id="root"></div>`. A component that's `export default` and never rendered is mounted into `#root` for you.
-- There's no package.json or build step.
+- There's no build step: Putcode compiles the code when the preview runs.
 - When you load a snippet, `get_playground` returns its `js_lang`. Keep it when you edit or reuse the code.
 
 ## SCSS, Sass and Less
@@ -110,11 +109,11 @@ Subdomains work with any DNS provider. A root domain like `example.com` only wor
 Snippets run in an isolated sandbox. Keep code self-contained:
 
 - No API calls: fetch and XHR only reach the library hosts listed next and assets.putcode.dev, where uploaded files live (for files such as 3D models or JSON). Other sites and WebSockets are blocked.
-- Libraries only from esm.sh (for example `import gsap from "https://esm.sh/gsap@3.12.5"`), cdnjs.cloudflare.com, cdn.jsdelivr.net/npm/ or ajax.googleapis.com, with a pinned version. Pro and Team snippets can also use unpkg.com, ga.jspm.io, cdn.jsdelivr.net/gh/, raw.githack.com, cdn.statically.io and assets.codepen.io.
+- Libraries only from the code hosts the Putcode server's instructions list (esm.sh, cdnjs, jsDelivr and Google's library host), with a pinned version. Pro and Team snippets can also use unpkg.com, ga.jspm.io, cdn.jsdelivr.net/gh/, raw.githack.com, cdn.statically.io and assets.codepen.io.
 - Google Fonts and Bunny Fonts stylesheets and https images work.
 - Trusted domains (Pro, Team): the user can add their own domains in Settings, and their snippets may then load from and fetch from them (their API, their CDN). Snippets listed in Explore can't use them; `publish_playground` returns a warning if one does, so suggest publishing with `show_in_explore` false. Guide: https://putcode.dev/docs/trusted-domains
 - Web Workers, WebAssembly, WebGPU and eval are off, and previews that keep the browser busy are paused. Keep animations light.
-- Snippets can download files they make, like a CSV, PNG or MIDI export, with a link that has the `download` attribute.
+- Snippets can let people save files they make, like a CSV, PNG or MIDI export, from a link.
 
 ## Limits
 
